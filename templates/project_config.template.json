@@ -1,0 +1,362 @@
+{
+  "$comment": "Location-agnostic template for the Cinematic Mirror Incursion GPU Video Pipeline. Copy and customize paths, timings, and per-shot lookdev values for your project.",
+  "schema_version": "7.0.0",
+  "project": "Untitled Cinematic Mirror Incursion",
+  "global": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "total_frames": 1368,
+    "duration_s": 57.0,
+    "plates_dir": "assets/plates_cfr24",
+    "output_master": "renders/incursion_master_1080p_cfr24.mp4",
+    "locked_master_audio_wav": "renders/master_audio_48k.wav",
+    "gpu_telemetry_json": "reports/gpu_render_telemetry.json",
+    "overscan": {
+      "width": 2304,
+      "height": 1296,
+      "enabled": true
+    },
+    "encoder": {
+      "vcodec": "h264_nvenc",
+      "preset": "p6",
+      "tune": "hq",
+      "rc": "vbr",
+      "cq": 15,
+      "bitrate": "0",
+      "maxrate": "35M",
+      "bufsize": "70M",
+      "spatial_aq": 1,
+      "temporal_aq": 1,
+      "rc_lookahead": 32,
+      "pix_fmt": "yuv420p",
+      "fps_mode": "cfr",
+      "movflags": "+faststart"
+    },
+    "finishing": {
+      "halation_threshold": 0.72,
+      "halation_strength": 0.05,
+      "halation_sigma_px": 10.0,
+      "halation_tint_lin": [0.78, 0.90, 0.96],
+      "vignette_strength": 0.08,
+      "vignette_inner_r2": 0.25,
+      "grain_35mm_sigma": 0.0038,
+      "grain_seed_base": 10007,
+      "grain_seed_step": 97,
+      "fade_out_start_s": 53.7917,
+      "fade_out_duration_s": 1.625
+    }
+  },
+  "compositing": {
+    "$comment": "Strict Layer Order: Upper World OVER Lower World. Pure vertical flip only (never horizontal flip on lateral panning).",
+    "flip_mode": "vertical_only",
+    "upper_horizon_y": 0.372,
+    "lower_horizon_y": 0.518,
+    "scale_parity_mode": true,
+    "upper_aa_sigma": 0.60,
+    "aerial_prelift_band": {
+      "above_frac": 0.065,
+      "below_frac": 0.035,
+      "gamma": 1.6,
+      "sky_sample_quantile": 0.70,
+      "sky_sample_sigma_x": 96.0,
+      "scatter_desat": 0.65,
+      "sky_floor_ratio": 0.78,
+      "mix_max": 0.72,
+      "lum_boost": 1.05,
+      "scatter_sky_y_min": 0.17
+    },
+    "cosine_feather_band": {
+      "feather_frac": 0.065,
+      "feather_above_ratio": 0.35,
+      "feather_below_ratio": 0.65,
+      "contour_amp_px": 10.0,
+      "contour_phases_rad": [0.4, 1.9, 3.7],
+      "contour_drift_rad_s": 0.08
+    }
+  },
+  "color_grading": {
+    "$comment": "Single Master Show-LUT target shared uniformly across all Act II shots through finale.",
+    "master_show_lut": "cool_slate_cyan_dusk",
+    "target_cielab": {
+      "L": 42.0,
+      "a": -3.5,
+      "b": -5.0
+    },
+    "lower_ev": -1.25,
+    "lower_sat": 0.65,
+    "lower_contrast": 1.06,
+    "lower_tint_lin": [0.82, 1.03, 0.99],
+    "upper_ev": -1.85,
+    "upper_sat": 0.44,
+    "upper_contrast": 1.05,
+    "upper_tint_lin": [0.75, 1.02, 0.97],
+    "green_suppress": 0.08,
+    "red_orange_suppress": 0.15,
+    "sky_corridor_tint_lin": [0.16, 0.24, 0.23],
+    "sky_corridor_mix": 0.22,
+    "shadow_floor_lin": [0.0032, 0.0042, 0.0052]
+  },
+  "audio": {
+    "mode": "locked_wav",
+    "backbone_wav": "assets/audio/backbone.wav",
+    "locked_wav": "renders/master_audio_48k.wav",
+    "target_lufs": -14.0,
+    "true_peak_dbtp": -1.0,
+    "lra_target_lu": 9.0,
+    "sample_rate_hz": 48000,
+    "bitrate": "256k",
+    "backbone_gain": 0.96,
+    "backbone_fade_in_s": 0.4,
+    "backbone_fade_out_start_s": 54.5,
+    "backbone_fade_out_end_s": 57.0,
+    "tail_zero_taper_s": 0.15,
+    "sfx_layers": [
+      {
+        "name": "act1_ambience",
+        "type": "ambience",
+        "file": "ambience.wav",
+        "start_s": 0.0,
+        "end_s": 3.5,
+        "source_offset_s": 0.0,
+        "relative_db": -28.0,
+        "hpf_hz": 260.0,
+        "high_shelf_hz": 4500.0,
+        "high_shelf_db": -6.0,
+        "fade_in_s": 0.15,
+        "fade_out_s": 0.02
+      },
+      {
+        "name": "incursion_drop_sub",
+        "type": "swell_decay",
+        "file": "sub_rumble.wav",
+        "start_s": 3.5,
+        "end_s": 7.1,
+        "relative_db": -18.0,
+        "hpf_hz": 26.0,
+        "lpf_hz": 160.0,
+        "attack_s": 0.10,
+        "tau_frac": 0.30,
+        "cos_power": 0.35
+      },
+      {
+        "name": "finale_sub_swell",
+        "type": "swell_decay",
+        "file": "sub_rumble.wav",
+        "start_s": 45.5,
+        "end_s": 56.8,
+        "relative_db": -18.0,
+        "band_hz": [35.0, 80.0],
+        "attack_s": 0.45,
+        "tau_frac": 0.38,
+        "cos_power": 1.0,
+        "avoid_previous_window": true
+      },
+      {
+        "name": "finale_high_wind",
+        "type": "swell_decay",
+        "file": "wind_high.wav",
+        "start_s": 45.5,
+        "end_s": 57.0,
+        "relative_db": -29.0,
+        "band_hz": [220.0, 2400.0],
+        "attack_s": 0.60,
+        "tau_frac": 0.40,
+        "cos_power": 1.1
+      }
+    ]
+  },
+  "end_credit": {
+    "enabled": true,
+    "font": {
+      "line1_path": "assets/fonts/Regular.ttf",
+      "line2_path": "assets/fonts/Bold.ttf"
+    },
+    "line1": {
+      "text": "EDITED BY",
+      "size_px": 21,
+      "tracking_em": 0.40,
+      "color_hex": "#B9C8CE",
+      "opacity": 0.85
+    },
+    "line2": {
+      "text": "CREATOR NAME",
+      "size_px": 56,
+      "tracking_em": 0.24,
+      "color_hex": "#EEF4F6",
+      "opacity": 1.0
+    },
+    "line_gap_px": 14,
+    "center_x_frac": 0.50,
+    "center_y_frac": 0.49,
+    "backing_shadow_sigma_px": 52.0,
+    "backing_shadow_opacity": 0.38,
+    "timing": {
+      "fade_in_start_s": 51.2,
+      "fade_in_end_s": 52.8,
+      "blur_start_px": 5.0,
+      "scale_start": 0.975,
+      "fade_out_start_s": 56.2,
+      "fade_out_end_s": 57.0
+    },
+    "halation": {
+      "sigma_px": 12.0,
+      "intensity": 0.18,
+      "color_hex": "#CFEAF2"
+    },
+    "grain": {
+      "applied_after_credit": true,
+      "sigma": 0.0038
+    }
+  },
+  "shots": [
+    {
+      "id": "shot_01",
+      "label": "Act I Establishing (Normal World)",
+      "source_file": "raw_shot_01.mp4",
+      "plate": "shot_01_clean_24fps.mp4",
+      "frame_start": 0,
+      "frame_end": 83,
+      "frame_count": 84,
+      "upper_enabled": false,
+      "temporal_offset_sec": 0.0,
+      "tail_handle_sec": 4.0,
+      "spatial_shift_x": 0.0,
+      "camera_rig": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.03,
+        "pan_x_start_px": 0.0,
+        "pan_x_end_px": 10.0,
+        "tilt_y_start_px": 0.0,
+        "tilt_y_end_px": -4.0,
+        "roll_start_deg": 0.0,
+        "roll_end_deg": 0.0,
+        "drift_hz": 0.14,
+        "drift_amp_px": 1.5,
+        "easing": "cosine"
+      },
+      "geometry": {
+        "y_horizon_orig": 0.50,
+        "y_lower_target": 0.50,
+        "y_upper_start": 0.372,
+        "y_upper_end": 0.372,
+        "upper_flip_mode": "vertical_only",
+        "upper_temporal_offset_frames": 0,
+        "scale_parity_mode": false,
+        "common_scale_min": 1.00,
+        "upper_scale_ratio": 1.00,
+        "upper_aa_sigma": 0.0,
+        "lower_shift_x_px": 0.0,
+        "upper_shift_x_px": 0.0
+      },
+      "grade": {
+        "lower_ev": -0.02,
+        "lower_sat": 0.90,
+        "lower_contrast": 1.05,
+        "lower_tint_lin": [0.94, 1.01, 1.02],
+        "green_suppress": 0.05,
+        "red_orange_suppress": 0.10,
+        "upper_ev": 0.0,
+        "upper_sat": 1.0,
+        "upper_contrast": 1.0,
+        "upper_tint_lin": [1.0, 1.0, 1.0],
+        "shadow_floor_lin": [0.0020, 0.0030, 0.0038]
+      },
+      "fade_out": null
+    },
+    {
+      "id": "shot_02",
+      "label": "Act II Mirror Incursion Drop",
+      "source_file": "raw_shot_02.mp4",
+      "plate": "shot_02_clean_24fps.mp4",
+      "frame_start": 84,
+      "frame_end": 671,
+      "frame_count": 588,
+      "upper_enabled": true,
+      "temporal_offset_sec": 0.8333,
+      "tail_handle_sec": 4.0,
+      "spatial_shift_x": 75.0,
+      "camera_rig": {
+        "zoom_start": 1.02,
+        "zoom_end": 1.05,
+        "pan_x_start_px": -12.0,
+        "pan_x_end_px": 12.0,
+        "tilt_y_start_px": 4.0,
+        "tilt_y_end_px": -4.0,
+        "roll_start_deg": 0.0,
+        "roll_end_deg": -1.2,
+        "drift_hz": 0.16,
+        "drift_amp_px": 2.0,
+        "easing": "cosine"
+      },
+      "geometry": {
+        "y_horizon_orig": 0.48,
+        "y_lower_target": 0.518,
+        "y_upper_start": 0.372,
+        "y_upper_end": 0.372,
+        "upper_flip_mode": "vertical_only",
+        "upper_temporal_offset_frames": 20,
+        "scale_parity_mode": true,
+        "common_scale_min": 1.18,
+        "upper_scale_ratio": 1.00,
+        "upper_aa_sigma": 0.60,
+        "lower_shift_x_px": -75.0,
+        "upper_shift_x_px": 75.0
+      },
+      "fade_out": null
+    },
+    {
+      "id": "shot_03",
+      "label": "Act III Finale & End Credit",
+      "source_file": "raw_shot_03.mp4",
+      "plate": "shot_03_clean_24fps.mp4",
+      "frame_start": 672,
+      "frame_end": 1367,
+      "frame_count": 696,
+      "upper_enabled": true,
+      "temporal_offset_sec": 0.6667,
+      "tail_handle_sec": 4.0,
+      "spatial_shift_x": 65.0,
+      "camera_rig": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.08,
+        "pan_x_start_px": -6.0,
+        "pan_x_end_px": 6.0,
+        "tilt_y_start_px": 0.0,
+        "tilt_y_end_px": 20.0,
+        "roll_start_deg": -1.6,
+        "roll_end_deg": 0.0,
+        "roll_keyframes": [
+          {"t_local_s": 0.0, "deg": -1.6},
+          {"t_local_s": 12.0, "deg": 1.4},
+          {"t_local_s": 22.0, "deg": 0.0},
+          {"t_local_s": 29.0, "deg": 0.0}
+        ],
+        "drift_hz": 0.25,
+        "drift_amp_px": 0.9,
+        "drift_fade_start_s": 54.0,
+        "drift_fade_end_s": 55.4,
+        "easing": "cubic"
+      },
+      "geometry": {
+        "y_horizon_orig": 0.45,
+        "y_lower_target": 0.505,
+        "y_upper_start": 0.365,
+        "y_upper_end": 0.382,
+        "upper_flip_mode": "vertical_only",
+        "upper_temporal_offset_frames": 16,
+        "scale_parity_mode": true,
+        "common_scale_min": 1.16,
+        "upper_scale_ratio": 1.00,
+        "upper_aa_sigma": 0.60,
+        "lower_shift_x_px": -65.0,
+        "upper_shift_x_px": 65.0
+      },
+      "fade_out": {
+        "start_frame": 1291,
+        "end_frame": 1330,
+        "curve": "cosine"
+      }
+    }
+  ]
+}

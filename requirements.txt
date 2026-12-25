@@ -1,0 +1,30 @@
+# ==============================================================================
+# Cinematic Mirror Incursion — Python Dependencies
+# ==============================================================================
+# IMPORTANT — PyTorch CUDA Installation (install BEFORE or WITH this file):
+#   Do NOT install the CPU-only PyTorch wheel; render_incursion_gpu.py requires
+#   a CUDA-enabled PyTorch build matching your local NVIDIA driver.
+#
+#   Example (CUDA 12.4):
+#     pip install torch>=2.5.0 --index-url https://download.pytorch.org/whl/cu124
+#
+#   Example (CUDA 12.8 / RTX 50-series):
+#     pip install torch>=2.6.0 --index-url https://download.pytorch.org/whl/cu128
+#
+# External System Dependencies (must be installed separately on PATH):
+#   - Python >= 3.10
+#   - NVIDIA GPU with CUDA Driver + NVENC support
+#   - FFmpeg & ffprobe compiled with h264_nvenc (and CUDA nvdec recommended)
+#   - yt-dlp (optional, only if used externally for footage acquisition)
+# ==============================================================================
+
+# Verified via AST import analysis across scripts/*.py:
+#   - scripts/prepare_plates.py       : Python stdlib only
+#   - scripts/mix_audio_master.py     : numpy, scipy
+#   - scripts/render_incursion_gpu.py : torch (CUDA), numpy, Pillow (PIL)
+#   - scripts/verify_qa_gates.py      : numpy, opencv-python (cv2)
+
+numpy>=2.0.0
+scipy>=1.14.0
+Pillow>=11.0.0
+opencv-python>=4.10.0

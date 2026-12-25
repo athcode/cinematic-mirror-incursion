@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    name: Syntax, JSON & Repository Integrity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify required repository files
+        run: |
+          for f in SKILL.md LICENSE README.md CHANGELOG.md requirements.txt .gitignore references/pipeline_invariants.md; do
+            if [ ! -f "$f" ]; then
+              echo "Missing required file: $f" >&2
+              exit 1
+            fi
+          done
+          echo "All required documentation and metadata files exist."
+
+      - name: Compile-check Python scripts
+        run: |
+          python -m py_compile scripts/*.py
+          echo "All Python scripts compiled cleanly."
+
+      - name: Validate JSON templates
+        run: |
+          for f in templates/*.json; do
+            echo "Validating $f ..."
+            python -m json.tool "$f" > /dev/null
+          done
+          echo "All JSON templates are valid."

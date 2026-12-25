@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Default 6-Gate QA thresholds for the Cinematic Mirror Incursion pipeline.",
+  "gate_1_color_unification": {
+    "max_delta_e76_vs_median": 8.5,
+    "max_pairwise_delta_e76": 14.0,
+    "sky_band_y_range": [0.34, 0.50],
+    "exclude_first_shot": true
+  },
+  "gate_2_cut_continuity": {
+    "max_boundary_mad": 110.0,
+    "max_luma_jump": 115.0,
+    "min_intra_shot_stability_check": true,
+    "max_internal_glitch_mad": 45.0
+  },
+  "gate_3_edge_corner_cleanliness": {
+    "corner_patch_px": 32,
+    "min_corner_mean_luma": 2.0,
+    "min_corner_to_interior_ratio": 0.08,
+    "max_black_corner_frame_ratio": 0.05,
+    "sample_step_frames": 12
+  },
+  "gate_4_end_credit_and_black_tail": {
+    "credit_peak_time_s": 54.5,
+    "min_credit_peak_luma": 120.0,
+    "min_credit_contrast_ratio": 2.0,
+    "final_frame_max_mean_luma": 1.0,
+    "final_frame_max_peak_luma": 8.0
+  },
+  "gate_5_strict_cfr": {
+    "require_exact_frame_count": true,
+    "require_rate_match": true,
+    "frame_dt_tolerance_s": 0.0010,
+    "expected_pix_fmt": "yuv420p"
+  },
+  "gate_6_audio_loudnorm": {
+    "target_lufs": -14.0,
+    "lufs_tolerance": 0.5,
+    "max_true_peak_dbtp": -1.0,
+    "expected_sample_rate_hz": 48000,
+    "expected_channels": 2
+  }
+}

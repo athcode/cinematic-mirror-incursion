@@ -1,0 +1,49 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets, credentials, and session cookies
+.env
+.env.*
+cookies.txt
+*.pem
+*.key
+
+# Media plates, renders, QA artifacts, model weights, and temporary files
+assets/
+renders/
+reports/
+output/
+tmp/
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.part
+*.ytdl
+*.trf
+*.log
+*.pt
+*.pth
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
